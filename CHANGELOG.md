@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.98 - 2026-12-01
+
+- Added an explicit protected SHA-256 verification mode for release builds intentionally produced without an Authenticode certificate; signed builds retain strict signer matching.
+- Added direct detection of a Threat Collector service pending deletion, with a clear Windows-restart-required alert instead of repeated failed repair attempts.
+- Reduced duplicate Watchdog incident email from hourly to once per 24 hours for the same unresolved condition.
+- Added WinVerifyTrust error codes to signature diagnostics for faster field troubleshooting.
+- Improved Threat Collector shutdown so cancellation does not generate a false service error.
+- Made System Health snapshot persistence resilient to short-lived file locks without interrupting Syslog processing.
+- Stabilized the privacy-report JSON transport contract so release obfuscation cannot rename required API fields.
+
 ## 1.3.97 - 2026-11-26
 
 - Added an independent Windows Repair Watchdog that checks the Threat Collector every minute, restarts stopped or stale services, and survives collector executable loss.

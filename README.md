@@ -1,7 +1,7 @@
 # Sophos Security Assistant
 
 <p align="center">
-  <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="112" alt="Sophos Security Assistant icon">
+  <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="96" alt="Sophos Security Assistant icon">
 </p>
 
 Sophos Security Assistant is a Windows x64 desktop application for managing supported Sophos Firewall features through the XML API. It combines host/group workflows, network configuration, backup settings, application logging, automatic updates, continuous IPS/ATP Syslog collection, and an optional standalone desktop status widget.
@@ -12,18 +12,18 @@ Source: [github.com/eslamifar/SophosSecurityAssistant](https://github.com/eslami
 
 Manager requires Windows Administrator approval at startup. If elevation is unavailable or the UAC request is cancelled, Manager closes without opening. The independent Widget does not require elevation merely to display status.
 
-Current release: **1.3.98**
+Current release: **1.3.99**
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
 Supported firewall baseline: **Sophos Firewall 17.5 or later**
 
-> **Version 1.3.98 hardens guarded offline recovery after field testing of 1.3.97.** Signed releases still require matching Authenticode identities and SHA-256. Explicit unsigned builds use the protected SHA-256 cache, identify pending-deletion states as requiring a Windows restart, and suppress duplicate incident email for 24 hours.
+> **Version 1.3.99 improves Windows service recovery.** The Repair Watchdog now handles starting, continuing, stopping, paused, and pause-pending Threat Collector states explicitly, avoiding false timeouts and unnecessary repair attempts.
 
 > [!IMPORTANT]
 > If the public Setup is distributed without a trusted code-signing certificate, Windows may show SmartScreen/Unknown publisher. An explicit unsigned build records its verification mode during elevated installation and permits offline repair only from the exact protected Setup cache after SHA-256 verification. Signed builds additionally require valid Authenticode and the same signer for Setup and Watchdog. A publicly trusted certificate remains strongly recommended.
 
-Health and service reliability improvements in 1.3.98 also prevent normal collector cancellation from being logged as a failure, tolerate short-lived locks while persisting System Health snapshots, and preserve the diagnostic-report API field names through release obfuscation.
+The guarded offline-repair protections from 1.3.98 remain in place: protected SHA-256 verification for explicit unsigned builds, strict Authenticode signer matching for signed builds, pending-deletion detection, bounded repair attempts, and duplicate-incident suppression.
 
 ## 🧭 Main workspaces
 
@@ -257,7 +257,7 @@ Requirements: Visual Studio 2026 with the .NET desktop development workload (or 
 
 ```powershell
 $env:SSA_SIGNING_CERTIFICATE_THUMBPRINT = 'CERTIFICATE_THUMBPRINT_WITHOUT_SPACES'
-build\Build-Installer.cmd -Version 1.3.98
+build\Build-Installer.cmd -Version 1.3.99
 ```
 
 The self-contained installer and versioned standalone CHM Help are written to `artifacts\setup`. With a configured code-signing certificate, the release builder signs first-party binaries and Setup with SHA-256 and timestamps them. When the project owner deliberately uses `-AllowUnsigned`, Windows may display an Unknown publisher/SmartScreen warning and that limitation must be disclosed in the GitHub Release notes. Publish Setup and Help as GitHub Release assets. See [CHANGELOG.md](CHANGELOG.md) for version history and [build/README.md](build/README.md) for certificate-store and signing details.

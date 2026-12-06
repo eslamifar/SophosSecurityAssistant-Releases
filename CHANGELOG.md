@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.99 - 2026-12-06
+
+- Improved Windows service recovery by handling `StartPending`, `ContinuePending`, `StopPending`, paused, and pause-pending Threat Collector states explicitly.
+- Prevented the Repair Watchdog from waiting for a starting service to become stopped, which could cause a false timeout and unnecessary repair attempt.
+- Added automated recovery-policy coverage for healthy, stale, stopped, transitional, and paused Windows service states.
+
 ## 1.3.98 - 2026-12-01
 
 - Added an explicit protected SHA-256 verification mode for release builds intentionally produced without an Authenticode certificate; signed builds retain strict signer matching.

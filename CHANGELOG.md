@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.00 - 2026-12-07
+
+- Added a protected standalone Threat Collector payload to the offline repair cache.
+- Added a temporary Recovery Collector service that restores UDP 514 collection when the primary Windows service name is pending deletion.
+- Updated Manager and Widget health checks to recognize the active Recovery Collector.
+- Added automatic retirement of the Recovery Collector after the primary service can be repaired normally.
+- Added process, file-system, and registry auditing plus bounded deletion-evidence reports under `%ProgramData%\SophosSecurityAssistant\Repair`.
+- Preserved the service-state recovery improvements from 1.3.99.
+
 ## 1.3.99 - 2026-12-06
 
 - Improved Windows service recovery by handling `StartPending`, `ContinuePending`, `StopPending`, paused, and pause-pending Threat Collector states explicitly.

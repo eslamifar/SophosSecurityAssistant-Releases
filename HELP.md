@@ -4,15 +4,15 @@
   <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="96" alt="Sophos Security Assistant icon">
 </p>
 
-Version **1.3.99** · Sophos Firewall 17.5 or later · Windows x64
+Version **1.4.00** · Sophos Firewall 17.5 or later · Windows x64
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
-This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.3.99.chm`.
+This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.00.chm`.
 
-## 🛠️ Windows service recovery in 1.3.99
+## 🛠️ Windows service recovery in 1.4.00
 
-The independent **Sophos Security Assistant Repair Watchdog** checks the Threat Collector and its heartbeat every minute. It restarts a stopped or stale collector and records recovery activity in the Windows Application event log, the Widget, and enabled service-alert email. Version 1.3.99 also handles starting, continuing, stopping, paused, and pause-pending service states explicitly, preventing false timeouts and unnecessary repair attempts.
+The independent **Sophos Security Assistant Repair Watchdog** checks the Threat Collector and its heartbeat every minute. Version 1.4.00 adds a protected standalone Collector payload and a temporary Recovery Collector. When Windows leaves the primary service pending deletion, collection can resume without waiting for a restart. Manager and Widget recognize that service, Setup retires it after normal repair, and bounded deletion evidence is stored under `%ProgramData%\SophosSecurityAssistant\Repair`.
 
 If application files are missing, the watchdog can use the last successful Setup cached in protected ProgramData storage. Before unattended repair it always verifies the cached SHA-256. Signed releases additionally require valid Authenticode and a Setup signer matching the watchdog signer. Explicit unsigned builds are restricted to the exact Setup cached by elevated installation. Repair attempts are limited to one per hour and three per 24 hours.
 
@@ -182,5 +182,5 @@ Use **About > Reinstall** to download and SHA-256 verify the latest installer ag
 - **Saved secrets unavailable:** sign in with the Windows account that saved them or enter and save them again.
 - **FTP copy fails:** provide the FTP password during the current Manager session and verify the configured local folder.
 
-For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.3.99.chm` from the Release assets.
+For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.00.chm` from the Release assets.
 

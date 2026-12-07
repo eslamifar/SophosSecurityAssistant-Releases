@@ -12,13 +12,13 @@ Source: [github.com/eslamifar/SophosSecurityAssistant](https://github.com/eslami
 
 Manager requires Windows Administrator approval at startup. If elevation is unavailable or the UAC request is cancelled, Manager closes without opening. The independent Widget does not require elevation merely to display status.
 
-Current release: **1.3.99**
+Current release: **1.4.00**
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
 Supported firewall baseline: **Sophos Firewall 17.5 or later**
 
-> **Version 1.3.99 improves Windows service recovery.** The Repair Watchdog now handles starting, continuing, stopping, paused, and pause-pending Threat Collector states explicitly, avoiding false timeouts and unnecessary repair attempts.
+> **Version 1.4.00 improves Windows service recovery.** A protected Collector payload and temporary Recovery Collector can resume UDP 514 collection when Windows leaves the primary service name pending deletion. Manager and Widget recognize the recovery service, which is retired after normal repair succeeds. Diagnostic evidence is written under `%ProgramData%\SophosSecurityAssistant\Repair`.
 
 > [!IMPORTANT]
 > If the public Setup is distributed without a trusted code-signing certificate, Windows may show SmartScreen/Unknown publisher. An explicit unsigned build records its verification mode during elevated installation and permits offline repair only from the exact protected Setup cache after SHA-256 verification. Signed builds additionally require valid Authenticode and the same signer for Setup and Watchdog. A publicly trusted certificate remains strongly recommended.
@@ -257,7 +257,7 @@ Requirements: Visual Studio 2026 with the .NET desktop development workload (or 
 
 ```powershell
 $env:SSA_SIGNING_CERTIFICATE_THUMBPRINT = 'CERTIFICATE_THUMBPRINT_WITHOUT_SPACES'
-build\Build-Installer.cmd -Version 1.3.99
+build\Build-Installer.cmd -Version 1.4.00
 ```
 
 The self-contained installer and versioned standalone CHM Help are written to `artifacts\setup`. With a configured code-signing certificate, the release builder signs first-party binaries and Setup with SHA-256 and timestamps them. When the project owner deliberately uses `-AllowUnsigned`, Windows may display an Unknown publisher/SmartScreen warning and that limitation must be disclosed in the GitHub Release notes. Publish Setup and Help as GitHub Release assets. See [CHANGELOG.md](CHANGELOG.md) for version history and [build/README.md](build/README.md) for certificate-store and signing details.

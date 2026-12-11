@@ -12,13 +12,13 @@ Source: [github.com/eslamifar/SophosSecurityAssistant](https://github.com/eslami
 
 Manager requires Windows Administrator approval at startup. If elevation is unavailable or the UAC request is cancelled, Manager closes without opening. The independent Widget does not require elevation merely to display status.
 
-Current release: **1.4.00**
+Current release: **1.4.01**
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
 Supported firewall baseline: **Sophos Firewall 17.5 or later**
 
-> **Version 1.4.00 improves Windows service recovery.** A protected Collector payload and temporary Recovery Collector can resume UDP 514 collection when Windows leaves the primary service name pending deletion. Manager and Widget recognize the recovery service, which is retired after normal repair succeeds. Diagnostic evidence is written under `%ProgramData%\SophosSecurityAssistant\Repair`.
+> **Version 1.4.01 improves Windows-service reliability and consent-based error delivery.** The protected Recovery Collector behavior from 1.4.00 remains active. Diagnostic reporting now obtains per-installation HMAC credentials only after manual approval or when automatic reporting has been explicitly enabled; credentials remain protected with Windows DPAPI and hidden from the UI.
 
 > [!IMPORTANT]
 > If the public Setup is distributed without a trusted code-signing certificate, Windows may show SmartScreen/Unknown publisher. An explicit unsigned build records its verification mode during elevated installation and permits offline repair only from the exact protected Setup cache after SHA-256 verification. Signed builds additionally require valid Authenticode and the same signer for Setup and Watchdog. A publicly trusted certificate remains strongly recommended.
@@ -194,7 +194,7 @@ Important behavior:
 - View application logs over an exact From/To date-time range with automatic refresh and optional Live mode.
 - Filter entries by Connection/API, Hosts/Groups, Network, Threats/Rules, Backup/Restore, Updates, Email, or Application category.
 - Refresh manually, copy all displayed text, clear only the view, or open the log folder.
-- Open **Privacy-protected diagnostic reporting** only in **Manage > Config** to preview the exact pending JSON and manually send it directly to `https://api.eslamifar.com`. Endpoint, client-ID, and secret configuration are deliberately not exposed in the UI. A separate explicit opt-in can permit automatic uploads after errors, once daily at a chosen local time, at application startup, and at application exit. Each trigger can be enabled independently and consent can be withdrawn at any time. Scheduled/start/exit triggers only send already-pending Error/Fatal diagnostics; they do not create usage or lifecycle telemetry.
+- Open **Privacy-protected diagnostic reporting** only in **Manage > Config** to preview the exact pending JSON and manually send it directly to `https://api.eslamifar.com`. Endpoint, client-ID, and secret configuration are deliberately not exposed in the UI. Version 1.4.01 securely enrolls a per-installation HMAC identity only after manual approval or explicit automatic-upload consent; **Repair access** can renew missing local access without exposing credentials. A separate explicit opt-in can permit automatic uploads after errors, once daily at a chosen local time, at application startup, and at exit. Each trigger can be enabled independently and consent can be withdrawn at any time. Scheduled/start/exit triggers only send already-pending Error/Fatal diagnostics; they do not create usage or lifecycle telemetry.
 - Reports contain only a bounded application/version, component/category, severity, exception type, sanitized stack trace, timestamps, occurrence count, generic OS/.NET versions, and cryptographic identifiers. Exception messages, log text, usernames, passwords, secrets, tokens, IPv4/IPv6 addresses, MAC addresses, email addresses, URLs, hostnames, user paths, and raw client IDs are excluded or rejected by both client and server validation. The per-installation HMAC secret is protected by Windows DPAPI and is never included in a report.
 - This is privacy-protected rather than network-anonymous: any direct HTTPS service and its IIS/reverse-proxy layer can inherently observe the connection source IP. The Receiver report database does not store that IP, and raw client IDs are replaced with a server-peppered tag. Review the preview before manual submission and configure IIS/proxy access-log retention according to your privacy policy.
 - Application logs are stored under `%LocalAppData%\SophosSecurityAssistant\logs`.
@@ -235,7 +235,7 @@ Important behavior:
 - If in-app download or verification fails, the direct HTTPS release link is shown for browser download.
 - When closing normally with Alt+F4 or the Close button, the application clears its connection state first. The Threat Collector service continues running.
 
-For upgrades, close Manager and Widget, run the new Setup as Administrator, and keep the existing installation directory. Before replacing files, Setup must stop the installed Threat Collector and waits for it to finish; the upgrade is aborted if a safe stop cannot be confirmed. Setup then validates the copied collector executable, creates or reconfigures the service for Automatic startup, checks each Windows Service Control result, restores the UDP 514 firewall rule, and starts the new service. Setup logging is enabled. If Windows reports service-control error 1072, close Services, Task Manager, and all Sophos Security Assistant windows and retry; restart Windows if the service remains marked for deletion. After Setup completes, open Threats and confirm the collector reports Running.
+For upgrades, close Manager and Widget, run the new Setup as Administrator, and keep the existing installation directory. Before replacing files, Setup stops the installed Threat Collector and waits for it to finish. If Windows safely stops the primary service, Setup validates the copied executable, creates or reconfigures the service for Automatic startup, restores the UDP 514 firewall rule, and starts it. If Windows instead retains the primary service name in `pending deletion`, version 1.4.01 completes the upgrade through the automatic Recovery Collector so Syslog collection can continue; the Repair Watchdog retires that temporary service after Windows releases the primary record. Setup logging is enabled. After Setup completes, open Threats and confirm either the primary or Recovery Collector reports Running.
 
 ## Requirements and initial configuration
 
@@ -257,7 +257,7 @@ Requirements: Visual Studio 2026 with the .NET desktop development workload (or 
 
 ```powershell
 $env:SSA_SIGNING_CERTIFICATE_THUMBPRINT = 'CERTIFICATE_THUMBPRINT_WITHOUT_SPACES'
-build\Build-Installer.cmd -Version 1.4.00
+build\Build-Installer.cmd -Version 1.4.01
 ```
 
 The self-contained installer and versioned standalone CHM Help are written to `artifacts\setup`. With a configured code-signing certificate, the release builder signs first-party binaries and Setup with SHA-256 and timestamps them. When the project owner deliberately uses `-AllowUnsigned`, Windows may display an Unknown publisher/SmartScreen warning and that limitation must be disclosed in the GitHub Release notes. Publish Setup and Help as GitHub Release assets. See [CHANGELOG.md](CHANGELOG.md) for version history and [build/README.md](build/README.md) for certificate-store and signing details.

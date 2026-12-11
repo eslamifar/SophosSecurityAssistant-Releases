@@ -4,15 +4,15 @@
   <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="96" alt="Sophos Security Assistant icon">
 </p>
 
-Version **1.4.00** · Sophos Firewall 17.5 or later · Windows x64
+Version **1.4.01** · Sophos Firewall 17.5 or later · Windows x64
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
-This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.00.chm`.
+This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.01.chm`.
 
-## 🛠️ Windows service recovery in 1.4.00
+## 🛠️ Service recovery and error delivery in 1.4.01
 
-The independent **Sophos Security Assistant Repair Watchdog** checks the Threat Collector and its heartbeat every minute. Version 1.4.00 adds a protected standalone Collector payload and a temporary Recovery Collector. When Windows leaves the primary service pending deletion, collection can resume without waiting for a restart. Manager and Widget recognize that service, Setup retires it after normal repair, and bounded deletion evidence is stored under `%ProgramData%\SophosSecurityAssistant\Repair`.
+The independent **Sophos Security Assistant Repair Watchdog** checks the Threat Collector and its heartbeat every minute. The protected standalone Collector payload and temporary Recovery Collector remain available when Windows leaves the primary service pending deletion. Version 1.4.01 also repairs privacy-protected error delivery with per-installation HMAC credentials obtained only after manual approval or explicit automatic-upload consent. Credentials are protected with Windows DPAPI and never shown in the UI.
 
 If application files are missing, the watchdog can use the last successful Setup cached in protected ProgramData storage. Before unattended repair it always verifies the cached SHA-256. Signed releases additionally require valid Authenticode and a Setup signer matching the watchdog signer. Explicit unsigned builds are restricted to the exact Setup cached by elevated installation. Repair attempts are limited to one per hour and three per 24 hours.
 
@@ -145,7 +145,7 @@ Configure SMTP with None, STARTTLS, or implicit SSL/TLS encryption. Test deliver
 
 Logging reads all retained daily application logs over an exact From/To range. Live mode advances To automatically. Filter by Connection/API, Hosts/Groups, Network, Threats/Rules, Backup/Restore, Updates, Email, or Application. Logs record application runtime and Sophos connection duration.
 
-Use **Privacy-protected diagnostic reporting** only in **Manage > Config** to preview the exact pending JSON and manually send it directly to `https://api.eslamifar.com`. Endpoint, client-ID, and secret configuration are deliberately not exposed in the UI. A separate explicit opt-in permits automatic uploads after application errors, once daily at a chosen local time, at startup, and at exit; enable each trigger independently and withdraw consent at any time. The scheduled/start/exit triggers only send already-pending Error/Fatal diagnostics and do not generate usage or lifecycle telemetry.
+Use **Privacy-protected diagnostic reporting** only in **Manage > Config** to preview the exact pending JSON and manually send it directly to `https://api.eslamifar.com`. Endpoint, client-ID, and secret configuration are deliberately not exposed in the UI. Version 1.4.01 creates a per-installation HMAC identity only after manual approval or explicit automatic-upload consent; use **Repair access** if protected local credentials are unavailable. A separate explicit opt-in permits automatic uploads after application errors, once daily at a chosen local time, at startup, and at exit; enable each trigger independently and withdraw consent at any time. The scheduled/start/exit triggers only send already-pending Error/Fatal diagnostics and do not generate usage or lifecycle telemetry.
 
 The payload is deliberately restricted to application/version, component/category, severity, exception type, a sanitized stack trace, timestamps, occurrence count, generic OS/.NET versions, and cryptographic identifiers. It does not include exception messages or raw logs. Client sanitization and server-side validation remove or reject usernames, passwords, secrets, tokens, IPv4/IPv6 addresses, MAC addresses, email addresses, URLs, hostnames, user paths, and raw client IDs.
 
@@ -177,10 +177,10 @@ Use **About > Reinstall** to download and SHA-256 verify the latest installer ag
 - **No enforcement verification:** enable Firewall logs for the SSM Syslog destination.
 - **IP remains able to access a published service:** add all Hacker groups to the Business Application rule's Blocked client networks, then review Configuration Audit and Timeline.
 - **Automatic Rules do not run:** repeat automatic Rule setup, verify protected service credentials, confirm the service is running, and inspect Threats > Logs.
-- **Setup reports Windows service-control error 1072:** close Services, Task Manager, and every Sophos Security Assistant window, then retry Setup. Restart Windows if the Threat Collector remains marked for deletion.
+- **Windows keeps the primary collector pending deletion during upgrade:** version 1.4.01 completes installation with the automatic Recovery Collector. Confirm that Manager reports the Recovery Collector as Running; the Repair Watchdog returns to the primary service after Windows releases the stale record.
 - **Update check fails:** verify Windows date/time, DNS, HTTPS access to GitHub, proxy/VPN, and TLS inspection.
 - **Saved secrets unavailable:** sign in with the Windows account that saved them or enter and save them again.
 - **FTP copy fails:** provide the FTP password during the current Manager session and verify the configured local folder.
 
-For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.00.chm` from the Release assets.
+For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.01.chm` from the Release assets.
 

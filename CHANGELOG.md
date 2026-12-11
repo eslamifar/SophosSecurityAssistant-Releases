@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.01 - 2026-12-11
+
+- Preserved the protected Recovery Collector and Windows-service recovery safeguards introduced in 1.4.00.
+- Allowed an in-place upgrade to complete through the Recovery Collector when Windows keeps the primary service name pending deletion, avoiding unnecessary upgrade failure and loss of Syslog collection before restart.
+- Added per-installation HMAC enrollment for privacy-protected error delivery through `api.eslamifar.com`.
+- Restricted enrollment network requests to manual approval or explicit automatic-upload consent.
+- Protected the generated client secret with Windows DPAPI and kept Endpoint, Client ID, and Secret out of the UI.
+- Added **Repair access** and automatic service-side credential recovery for consented pending reports.
+- Added rate limiting, deterministic application-scoped client identities, disabled-client enforcement, and security tests to the Receiver.
+
 ## 1.4.00 - 2026-12-07
 
 - Added a protected standalone Threat Collector payload to the offline repair cache.

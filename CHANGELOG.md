@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.02 - 2026-12-12
+
+- Fixed Reinstall when Windows keeps both the primary and first Recovery Collector service records pending deletion by adding a recognized secondary Recovery Collector service.
+- Updated Manager, Widget, Setup, Watchdog, and Uninstall to discover, manage, retire, and remove both protected Recovery Collector names.
+- Preserved consent-gated per-installation HMAC enrollment, DPAPI-protected transport credentials, and automatic service-side recovery for pending privacy-protected error reports.
+
 ## 1.4.01 - 2026-12-11
 
 - Preserved the protected Recovery Collector and Windows-service recovery safeguards introduced in 1.4.00.

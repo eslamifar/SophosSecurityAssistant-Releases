@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.03 - 2026-12-13
+
+- Added automatic target-group rollover for manual and Windows-service Automatic Rules: when a selected group reaches its configured capacity, the application creates and uses the next `-000`, `-001`, ... group in the same family.
+- Reused the first group with free capacity, prevented duplicate membership across a group family, and stored the actual effective group for expiration processing.
+- Added persistent notices for newly created groups that still need to be linked to the applicable Sophos firewall rule.
+- Added optional local passcode protection for configured application entry and exit actions while preserving the existing privacy and service-recovery safeguards.
+
 ## 1.4.02 - 2026-12-12
 
 - Fixed Reinstall when Windows keeps both the primary and first Recovery Collector service records pending deletion by adding a recognized secondary Recovery Collector service.

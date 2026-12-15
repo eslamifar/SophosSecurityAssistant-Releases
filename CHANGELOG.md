@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.04 - 2026-12-15
+
+- Improved the automatic Rule group workflow by keeping long-running apply/progress windows owned, centered, and blocking without freezing the Manager UI.
+- Corrected threat-severity tab counts to show the same aggregated source-IP rows displayed in the Rule grids, while retaining the separate raw-event count.
+- Centered Automation Setup and passcode prompts over their owning Manager window and normalized pager-button alignment.
+- Preserved automatic group-family rollover, duplicate prevention, effective-group expiration tracking, and persistent firewall-rule linkage notices from 1.4.03.
+
 ## 1.4.03 - 2026-12-13
 
 - Added automatic target-group rollover for manual and Windows-service Automatic Rules: when a selected group reaches its configured capacity, the application creates and uses the next `-000`, `-001`, ... group in the same family.

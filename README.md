@@ -12,13 +12,13 @@ Source: [github.com/eslamifar/SophosSecurityAssistant](https://github.com/eslami
 
 Manager requires Windows Administrator approval at startup. If elevation is unavailable or the UAC request is cancelled, Manager closes without opening. The independent Widget does not require elevation merely to display status.
 
-Current release: **1.4.04**
+Current release: **1.4.05**
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
 Supported firewall baseline: **Sophos Firewall 17.5 or later**
 
-> **Version 1.4.04 improves the automatic group-family Rule workflow while preserving the Windows-service recovery and consent-based error-delivery safeguards.** Long-running apply windows remain centered and block conflicting Manager actions without freezing progress. When a target group is full, manual and service-run Rules continue to use the first available family group or create the next `-000`, `-001`, ... group automatically.
+> **Version 1.4.05 hardens Automatic Rules and Windows-service recovery.** It uses a persistent bounded queue, prioritizes recent higher-severity sources, reuses one Sophos connection and inventory per batch, reconciles saved memberships with Sophos, preserves failed actions across restarts, repairs damaged Rule-storage permissions, and rebuilds malformed primary Collector service configuration before retaining a Recovery Collector.
 
 > [!IMPORTANT]
 > If the public Setup is distributed without a trusted code-signing certificate, Windows may show SmartScreen/Unknown publisher. An explicit unsigned build records its verification mode during elevated installation and permits offline repair only from the exact protected Setup cache after SHA-256 verification. Signed builds additionally require valid Authenticode and the same signer for Setup and Watchdog. A publicly trusted certificate remains strongly recommended.
@@ -29,7 +29,7 @@ The guarded offline-repair protections from 1.3.98 remain in place: protected SH
 
 ### Home
 
-- Configure the firewall host/IP, HTTPS port, username, password, group capacity, SSL verification, and inactivity timeout. The import target group is selected from the connected firewall's group list in Hosts > IPs.
+- Configure the firewall host/IP, HTTPS port, username, password, group capacity, SSL verification, and inactivity timeout. The recommended maximum group capacity is **500 IP addresses**, and 500 is the first-install default. The import target group is selected from the connected firewall's group list in Hosts > IPs.
 - Open the entered Sophos Web Admin address directly, before or after saving settings.
 - Verify the XML API connection and display hostname, model, negotiated API version, compatibility profile, and connected duration.
 - After connecting, open **Home > Information** to review firewall identity plus the latest CPU, memory, disk, and per-interface performance received from Sophos System Health Syslog. Performance refreshes every minute, reports missing or stale data, and raises a Windows notification only after two consecutive high or critical CPU, memory, or disk samples.
@@ -72,6 +72,18 @@ The guarded offline-repair protections from 1.3.98 remain in place: protected SH
 - Accept either an FQDN or a complete URL; complete URLs are normalized to their hostname because Sophos stores FQDN values rather than URL paths.
 - Create an independent FQDN object from `ALL`, or add it to the selected Sophos FQDN group.
 - Create new FQDN groups, remove a selected object from a group without deleting it, and delete independent objects when they are not referenced.
+
+### Manage > Tools
+
+- Tools remains disabled during connection startup and is unlocked only after Hosts, Network, and Threats have completed their initial load.
+- Scan Sophos object-usage statistics and preview IP and MAC host objects with Usage 0. On SFOS 17.5, use compatibility mode: exclude system/grouped IP hosts and let Sophos validate every deletion individually so referenced objects remain untouched.
+- Rename SFOS 17.5 MAC hosts through the firewall's direct WebAdmin update operation, preserving the object identity and existing Rule/configuration references instead of creating and deleting replacement objects.
+- Re-scan immediately before deletion, exclude system IP hosts and grouped IP hosts, require explicit confirmation, and show per-object progress and API results in the Tools tab.
+- On legacy SFOS without usage statistics, exclude hosts referenced by User/Network or Business Application firewall Rules, exclude system/grouped IP hosts, and retain Sophos' per-object dependency validation; rejected objects remain untouched and are reported.
+
+## Development
+
+UI changes must follow the responsive layout contract in [DEVELOPMENT.md](DEVELOPMENT.md), including resize, low-resolution RDP, DPI-scaling, wrapping, scrolling, and owned-dialog checks.
 
 ### Network
 
@@ -257,7 +269,7 @@ Requirements: Visual Studio 2026 with the .NET desktop development workload (or 
 
 ```powershell
 $env:SSA_SIGNING_CERTIFICATE_THUMBPRINT = 'CERTIFICATE_THUMBPRINT_WITHOUT_SPACES'
-build\Build-Installer.cmd -Version 1.4.04
+build\Build-Installer.cmd -Version 1.4.05
 ```
 
 The self-contained installer and versioned standalone CHM Help are written to `artifacts\setup`. With a configured code-signing certificate, the release builder signs first-party binaries and Setup with SHA-256 and timestamps them. When the project owner deliberately uses `-AllowUnsigned`, Windows may display an Unknown publisher/SmartScreen warning and that limitation must be disclosed in the GitHub Release notes. Publish Setup and Help as GitHub Release assets. See [CHANGELOG.md](CHANGELOG.md) for version history and [build/README.md](build/README.md) for certificate-store and signing details.

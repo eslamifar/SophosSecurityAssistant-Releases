@@ -4,15 +4,15 @@
   <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="96" alt="Sophos Security Assistant icon">
 </p>
 
-Version **1.4.04** · Sophos Firewall 17.5 or later · Windows x64
+Version **1.4.05** · Sophos Firewall 17.5 or later · Windows x64
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
-This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.04.chm`.
+This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.05.chm`.
 
-## 🧩 Automatic Rule group workflow in 1.4.04
+## 🛡️ Automatic Rule resilience in 1.4.05
 
-Manual and Windows-service Automatic Rules treat the selected target group as the base of a managed family. When every earlier member is full, the application creates the next `-000`, `-001`, ... group, adds the host there, records the effective group for later expiration, and retains a warning until the new group is linked to the applicable Sophos firewall rule. Version 1.4.04 keeps long-running apply/progress windows centered and safely blocks conflicting Manager actions without freezing progress.
+Automatic Rules now use a persistent bounded queue that survives service restarts, prioritizes recent high-severity sources, reuses one Sophos connection and inventory snapshot per batch, and verifies saved memberships against the live firewall before treating an IP as managed. The Widget reports credential problems and aged backlogs. The Watchdog repairs damaged Automation/Rules permissions and malformed primary Collector registration before falling back to a Recovery Collector. Group-family rollover from 1.4.04 remains available.
 
 If application files are missing, the watchdog can use the last successful Setup cached in protected ProgramData storage. Before unattended repair it always verifies the cached SHA-256. Signed releases additionally require valid Authenticode and a Setup signer matching the watchdog signer. Explicit unsigned builds are restricted to the exact Setup cached by elevated installation. Repair attempts are limited to one per hour and three per 24 hours.
 
@@ -47,7 +47,7 @@ The guarded recovery controls from 1.3.98 remain active, including protected SHA
 
 ## Home and connection
 
-Enter the Sophos host/IP address, HTTPS port, XML API username and password, optional SFOS 22 REST API key, group capacity, auto-disconnect choice, and SSL verification preference.
+Enter the Sophos host/IP address, HTTPS port, XML API username and password, optional SFOS 22 REST API key, group capacity, auto-disconnect choice, and SSL verification preference. The recommended maximum capacity is **500 IP addresses per group**, and a first installation defaults to 500.
 
 Password and REST API key values are protected with Windows DPAPI for the current Windows user and are not stored as plain text. Existing legacy plain-text settings are migrated automatically.
 
@@ -141,6 +141,14 @@ Automatic blocked-IP archives are maintained as `Critical.csv`, `Major.csv`, and
 
 Configure SMTP with None, STARTTLS, or implicit SSL/TLS encryption. Test delivery before saving. Notification choices include Critical attacks, daily summaries, Rule failures, service/backup failures, capacity warnings, gateway changes, enforcement failures through Critical alerts, and verified FTP backup attachments.
 
+### Tools
+
+Tools is the final Manage tab enabled after connection. It remains disabled until the initial Hosts, Network, and Threats loads have completed successfully, and it is disabled immediately on disconnect or reconnect.
+
+Use **Scan unused hosts** to preview IP and MAC host objects for which Sophos reports Usage 0. Usage 0 means the object is not referenced by a Rule, group, or another configuration. On SFOS 17.5, where object-usage statistics are unavailable, compatibility mode reads User/Network and Business Application firewall Rules and excludes host names found in their source, destination, or blocked-client networks. It also excludes system and grouped IP hosts. Deletion repeats the live inventory and Rule scan and submits each remaining object separately; Sophos rejects any object still referenced by another configuration. Groups, group members, and Rules are never changed. The Tools tab shows every exclusion count, success or rejection, and overall progress.
+
+Editing a MAC host name on SFOS 17.5 uses the same direct WebAdmin update operation as the firewall interface. The existing object identity and its Rule or configuration references are retained; Manager does not create a replacement object or delete the original as part of Rename.
+
 ## Logging
 
 Logging reads all retained daily application logs over an exact From/To range. Live mode advances To automatically. Filter by Connection/API, Hosts/Groups, Network, Threats/Rules, Backup/Restore, Updates, Email, or Application. Logs record application runtime and Sophos connection duration.
@@ -183,5 +191,5 @@ Use **About > Reinstall** to download and SHA-256 verify the latest installer ag
 - **Saved secrets unavailable:** sign in with the Windows account that saved them or enter and save them again.
 - **FTP copy fails:** provide the FTP password during the current Manager session and verify the configured local folder.
 
-For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.04.chm` from the Release assets.
+For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.05.chm` from the Release assets.
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.4.05
+
+- Added in-process restart for an unexpectedly stopped Automatic Rule worker and displayed pending actions in Threats > Rules.
+- Added Watchdog repair for malformed primary Collector registration and inaccessible Rule storage.
+
+- Moved the automatic Rule heartbeat and paused-connection recovery onto independent timers so a slow or backlogged Sophos batch no longer produces a false unresponsive state or prevents recovery.
+- Replaced the volatile unbounded Rule queue with a persistent, source/severity-keyed queue, bounded 25-source batches, retained failed actions, and a persisted Rule fingerprint that prevents unnecessary full catch-up after every service restart.
+- Reused one Sophos connection, inventory snapshot, threat snapshot, and Rule state per batch instead of reconnecting and reloading for every source IP.
+- Reconciled saved memberships against the live Sophos inventory before reporting an IP as already managed, automatically repairing stale local membership state.
+- Separated transient connection, credential, local-state, and per-operation failures so one IP mutation failure does not pause all automatic Rules while credentials still require explicit setup.
+- Added actionable Widget states for credential repair and aged Rule backlogs, including pending count and oldest-action age.
+- Added Manage > Tools safety scans and explicit, progress-reporting cleanup for unused IP and MAC host objects using Sophos object-usage statistics.
+- Added an SFOS 17.5 compatibility path for Tools cleanup: User/Network and Business Application Rules are scanned first; Rule-referenced hosts plus system/grouped IP hosts are excluded; every remaining deletion is validated separately by Sophos.
+- Kept Manage > Tools disabled during connection startup until Hosts, Network, and Threats complete their initial load; disconnect and reconnect disable it immediately.
+- Replaced create/delete MAC renaming on SFOS 17.5 with the firewall's direct WebAdmin mode 61 update, retaining the existing object identity and configuration references.
+- Made Manage > Config reflow and scroll at smaller desktop/RDP sizes, enabled per-monitor DPI handling, and lowered the Manager minimum size to 640×480.
+- Kept automatic Rule setup owned and modal so the Manager cannot be operated while its child dialog is open.
+- Changed the recommended and first-install group capacity to 500 IP addresses and documented the responsive UI contract for future visual changes.
+
 ## 1.4.04 - 2026-12-15
 
 - Improved the automatic Rule group workflow by keeping long-running apply/progress windows owned, centered, and blocking without freezing the Manager UI.

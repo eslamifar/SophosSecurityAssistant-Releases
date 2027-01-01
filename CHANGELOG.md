@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.06
+
+- Inspect WAN and Any source rules in **Network > Rules > WAN audit**. Check group exclusions and possible BLACKHOLE gaps without changing the firewall.
+- Compare IP membership and retained hits before and after the earliest active membership. Repeated events count separately.
+- Resize the audit dialog to wrap tabs and scroll long notes.
+- Setup waits for the existing collector to stop before replacement. See [Help](HELP.md#wan-audit-in-1406) for interpretation and upgrade checks.
+
 ## 1.4.05
 
 - Added in-process restart for an unexpectedly stopped Automatic Rule worker and displayed pending actions in Threats > Rules.

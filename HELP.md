@@ -4,13 +4,24 @@
   <img src="https://github.com/eslamifar/SophosSecurityAssistant-Releases/releases/latest/download/SecurityAssistantIcon.png" width="96" alt="Sophos Security Assistant icon">
 </p>
 
-Version **1.4.05** · Sophos Firewall 17.5 or later · Windows x64
+Version **1.4.06** · Sophos Firewall 17.5 or later · Windows x64
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
-This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.05.chm`.
+This browser-readable guide is provided with every release so users can review the application before installing it. The GitHub Release also includes the complete searchable Microsoft Compiled HTML Help file, `SophosSecurityAssistant-Help-v1.4.06.chm`.
 
-## 🛡️ Automatic Rule resilience in 1.4.05
+## WAN audit in 1.4.06
+
+Connect to Sophos, open **Network > Rules**, then select **WAN audit**. This read-only report does not create rules or change exclusions. If group inventory is unavailable, check access and reload the rules before drawing conclusions.
+
+- **WAN / Any** includes WAN, Any and unknown source zones across destinations. A WARNING identifies missing group exclusions in the returned policy. Unverified means the response did not establish the exclusions. Compare the public IP, service, destination and rule order in Sophos. A BLACKHOLE candidate is a possible match, not proof that it intercepts the traffic.
+- **Membership** compares active SSA entries with the returned group members. Verify the address directly when only the host name matches. An exact address confirms membership only.
+- **Hits** counts retained threat events by source IP, including repeats. Before and Since use the earliest currently active membership for that IP. Without an active membership the events appear under NoActiveBlock. KnownConnectionIDs counts distinct nonzero IDs. Hits after membership do not establish that traffic passed.
+- **Firewall evidence** shows selected actions from the latest 3,000 activity records. Compare the timestamp, rule and action with the original firewall log. Current rule names and actions can differ from historical values.
+
+Resize the window to wrap the tabs. Scroll the notes or the grid to view long group lists. After upgrading, reconnect and compare the same IP and time range in both systems.
+
+## 🛡️ Automatic Rule resilience
 
 Automatic Rules now use a persistent bounded queue that survives service restarts, prioritizes recent high-severity sources, reuses one Sophos connection and inventory snapshot per batch, and verifies saved memberships against the live firewall before treating an IP as managed. The Widget reports credential problems and aged backlogs. The Watchdog repairs damaged Automation/Rules permissions and malformed primary Collector registration before falling back to a Recovery Collector. Group-family rollover from 1.4.04 remains available.
 
@@ -191,5 +202,5 @@ Use **About > Reinstall** to download and SHA-256 verify the latest installer ag
 - **Saved secrets unavailable:** sign in with the Windows account that saved them or enter and save them again.
 - **FTP copy fails:** provide the FTP password during the current Manager session and verify the configured local folder.
 
-For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.05.chm` from the Release assets.
+For searchable offline documentation, download and open `SophosSecurityAssistant-Help-v1.4.06.chm` from the Release assets.
 

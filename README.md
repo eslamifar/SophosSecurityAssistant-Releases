@@ -12,13 +12,20 @@ Source: [github.com/eslamifar/SophosSecurityAssistant](https://github.com/eslami
 
 Manager requires Windows Administrator approval at startup. If elevation is unavailable or the UAC request is cancelled, Manager closes without opening. The independent Widget does not require elevation merely to display status.
 
-Current release: **1.4.05**
+Documented version: **1.4.06**
 
 > **Sleep more peacefully at night with Sophos Security Assistant.**
 
 Supported firewall baseline: **Sophos Firewall 17.5 or later**
 
-> **Version 1.4.05 hardens Automatic Rules and Windows-service recovery.** It uses a persistent bounded queue, prioritizes recent higher-severity sources, reuses one Sophos connection and inventory per batch, reconciles saved memberships with Sophos, preserves failed actions across restarts, repairs damaged Rule-storage permissions, and rebuilds malformed primary Collector service configuration before retaining a Recovery Collector.
+## 1.4.06
+
+- Inspect WAN and Any source rules in **Network > Rules > WAN audit**. Check group exclusions and possible BLACKHOLE gaps without changing the firewall.
+- Compare IP membership and retained hits before and after the earliest active membership. Repeated events count separately.
+- Resize the audit dialog to wrap tabs and scroll long notes.
+- Setup waits for the existing collector to stop before replacement. See [Help](HELP.md#wan-audit-in-1406) for interpretation and upgrade checks.
+
+
 
 > [!IMPORTANT]
 > If the public Setup is distributed without a trusted code-signing certificate, Windows may show SmartScreen/Unknown publisher. An explicit unsigned build records its verification mode during elevated installation and permits offline repair only from the exact protected Setup cache after SHA-256 verification. Signed builds additionally require valid Authenticode and the same signer for Setup and Watchdog. A publicly trusted certificate remains strongly recommended.
@@ -269,7 +276,7 @@ Requirements: Visual Studio 2026 with the .NET desktop development workload (or 
 
 ```powershell
 $env:SSA_SIGNING_CERTIFICATE_THUMBPRINT = 'CERTIFICATE_THUMBPRINT_WITHOUT_SPACES'
-build\Build-Installer.cmd -Version 1.4.05
+build\Build-Installer.cmd -Version 1.4.06
 ```
 
 The self-contained installer and versioned standalone CHM Help are written to `artifacts\setup`. With a configured code-signing certificate, the release builder signs first-party binaries and Setup with SHA-256 and timestamps them. When the project owner deliberately uses `-AllowUnsigned`, Windows may display an Unknown publisher/SmartScreen warning and that limitation must be disclosed in the GitHub Release notes. Publish Setup and Help as GitHub Release assets. See [CHANGELOG.md](CHANGELOG.md) for version history and [build/README.md](build/README.md) for certificate-store and signing details.
